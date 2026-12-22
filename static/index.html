@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Routine Automation</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">Планирование операций</p>
+            <h1>Routine Automation</h1>
+        </div>
+        <button id="open-changelog" class="button button-secondary" type="button">Журнал изменений</button>
+    </header>
+
+    <main>
+        <section class="toolbar" aria-label="Фильтры таблицы">
+            <label class="field">
+                <span>Поиск</span>
+                <input id="search" type="search" placeholder="Сервис, производство, владелец">
+            </label>
+            <label class="field">
+                <span>Статус</span>
+                <select id="status-filter">
+                    <option value="">Все статусы</option>
+                    <option>Запланировано</option>
+                    <option>В работе</option>
+                    <option>На проверке</option>
+                    <option>Завершено</option>
+                </select>
+            </label>
+            <button id="refresh" class="button button-secondary" type="button">Обновить</button>
+        </section>
+
+        <section class="bulk-bar" aria-label="Массовое редактирование">
+            <strong id="selection-count">Выбрано: 0</strong>
+            <label class="field compact">
+                <span>Статус</span>
+                <select id="bulk-status">
+                    <option value="">Не менять</option>
+                    <option>Запланировано</option>
+                    <option>В работе</option>
+                    <option>На проверке</option>
+                    <option>Завершено</option>
+                </select>
+            </label>
+            <label class="field compact">
+                <span>Дата</span>
+                <input id="bulk-date" type="date">
+            </label>
+            <button id="bulk-submit" class="button button-primary" type="button">Применить</button>
+        </section>
+
+        <div id="loading" class="state" hidden>Загрузка данных…</div>
+        <div id="error" class="state state-error" hidden></div>
+
+        <section class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="check-column"><input id="select-all" type="checkbox" aria-label="Выбрать все"></th>
+                        <th>Производство</th>
+                        <th>Бизнес-сервис</th>
+                        <th>Статус</th>
+                        <th>Целевая дата</th>
+                        <th>Владелец</th>
+                        <th>Обновлено</th>
+                    </tr>
+                </thead>
+                <tbody id="services-body"></tbody>
+            </table>
+            <div id="empty" class="state" hidden>Ничего не найдено</div>
+        </section>
+    </main>
+
+    <dialog id="edit-dialog">
+        <form id="edit-form" method="dialog">
+            <div class="dialog-header">
+                <div>
+                    <p class="eyebrow">Редактирование ячейки</p>
+                    <h2 id="dialog-title">Изменить значение</h2>
+                </div>
+                <button id="close-dialog" class="icon-button" type="button" aria-label="Закрыть">×</button>
+            </div>
+            <input id="edit-service-id" type="hidden">
+            <input id="edit-field" type="hidden">
+            <label id="edit-status-field" class="field">
+                <span>Статус</span>
+                <select id="edit-status">
+                    <option>Запланировано</option>
+                    <option>В работе</option>
+                    <option>На проверке</option>
+                    <option>Завершено</option>
+                </select>
+            </label>
+            <label id="edit-date-field" class="field" hidden>
+                <span>Целевая дата</span>
+                <input id="edit-date" type="date">
+            </label>
+            <div class="dialog-actions">
+                <button id="cancel-dialog" class="button button-secondary" type="button">Отмена</button>
+                <button class="button button-primary" type="submit">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <aside id="changelog-panel" class="drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <div>
+                <p class="eyebrow">История</p>
+                <h2>Журнал изменений</h2>
+            </div>
+            <button id="close-changelog" class="icon-button" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <div id="changelog-list" class="changelog-list"></div>
+    </aside>
+    <div id="drawer-backdrop" class="backdrop" hidden></div>
+
+    <script src="/static/app.js" defer></script>
+</body>
+</html>
