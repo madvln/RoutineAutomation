@@ -1,20 +1,16 @@
 const state = {
     services: [],
-    selected: new Set(),
+    productions: [],
 };
 
 const elements = {
     body: document.querySelector("#services-body"),
+    header: document.querySelector("#matrix-header"),
     search: document.querySelector("#search"),
     statusFilter: document.querySelector("#status-filter"),
     loading: document.querySelector("#loading"),
     error: document.querySelector("#error"),
     empty: document.querySelector("#empty"),
-    selectAll: document.querySelector("#select-all"),
-    selectionCount: document.querySelector("#selection-count"),
-    bulkStatus: document.querySelector("#bulk-status"),
-    bulkDate: document.querySelector("#bulk-date"),
-    bulkSubmit: document.querySelector("#bulk-submit"),
     dialog: document.querySelector("#edit-dialog"),
     editForm: document.querySelector("#edit-form"),
     editServiceId: document.querySelector("#edit-service-id"),
@@ -64,25 +60,34 @@ async function request(url, options = {}) {
 }
 
 function render() {
-    elements.body.innerHTML = state.services.map((service) => `
+    elements.header.innerHTML = `
+        <th class="service-column">Бизнес-сервис</th>
+        ${state.productions.map((production) => `<th>${escapeHtml(production.name)}</th>`).join("")}
+    `;
+
+    const serviceNames = [...new Set(state.services.map((service) => service.name))];
+    const serviceByCell = new Map(
+        state.services.map((service) => [`${service.name}|${service.production_id}`, service]),
+    );
+
+    elements.body.innerHTML = serviceNames.map((serviceName) => `
         <tr>
-            <td class="check-column">
-                <input class="row-checkbox" type="checkbox" data-id="${service.id}" ${state.selected.has(service.id) ? "checked" : ""} aria-label="Выбрать ${escapeHtml(service.name)}">
-            </td>
-            <td>${escapeHtml(service.production_name)}</td>
-            <td><strong>${escapeHtml(service.name)}</strong></td>
-            <td>
-                <button class="editable status ${statusClass(service.status)}" data-id="${service.id}" data-field="status" type="button">${escapeHtml(service.status)}</button>
-            </td>
-            <td><button class="editable" data-id="${service.id}" data-field="target_date" type="button">${formatDate(service.target_date)}</button></td>
-            <td>${escapeHtml(service.owner || "—")}</td>
-            <td>${formatTimestamp(service.updated_at)}</td>
+            <th class="service-row" scope="row">${escapeHtml(serviceName)}</th>
+            ${state.productions.map((production) => {
+                const service = serviceByCell.get(`${serviceName}|${production.id}`);
+                if (!service) return `<td class="matrix-cell matrix-empty">—</td>`;
+                return `
+                    <td class="matrix-cell">
+                        <button class="matrix-status status ${statusClass(service.status)}" data-id="${service.id}" data-field="status" type="button">${escapeHtml(service.status)}</button>
+                        <button class="matrix-date" data-id="${service.id}" data-field="target_date" type="button">${formatDate(service.target_date)}</button>
+                        <span class="matrix-owner">${escapeHtml(service.owner || "Без владельца")}</span>
+                    </td>
+                `;
+            }).join("")}
         </tr>
     `).join("");
 
     elements.empty.hidden = state.services.length !== 0;
-    elements.selectAll.checked = state.services.length > 0 && state.services.every((item) => state.selected.has(item.id));
-    elements.selectionCount.textContent = `Выбрано: ${state.selected.size}`;
 }
 
 async function loadServices() {
@@ -92,8 +97,12 @@ async function loadServices() {
         const parameters = new URLSearchParams();
         if (elements.statusFilter.value) parameters.set("status", elements.statusFilter.value);
         if (elements.search.value.trim()) parameters.set("search", elements.search.value.trim());
-        state.services = await request(`/api/services?${parameters}`);
-        state.selected = new Set([...state.selected].filter((id) => state.services.some((item) => item.id === id)));
+        const [productions, services] = await Promise.all([
+            request("/api/productions"),
+            request(`/api/services?${parameters}`),
+        ]);
+        state.productions = productions;
+        state.services = services;
         render();
     } catch (error) {
         elements.error.textContent = error.message;
@@ -137,38 +146,6 @@ async function saveCell(event) {
     }
 }
 
-async function bulkUpdate() {
-    if (state.selected.size === 0) {
-        alert("Выберите хотя бы одну строку");
-        return;
-    }
-    if (!elements.bulkStatus.value && !elements.bulkDate.value) {
-        alert("Выберите статус или дату для изменения");
-        return;
-    }
-
-    const payload = {
-        ids: [...state.selected],
-        status: elements.bulkStatus.value || null,
-        target_date: elements.bulkDate.value || null,
-    };
-
-    elements.bulkSubmit.disabled = true;
-    try {
-        await request("/api/services/bulk", {
-            method: "POST",
-            body: JSON.stringify(payload),
-        });
-        elements.bulkStatus.value = "";
-        elements.bulkDate.value = "";
-        await loadServices();
-    } catch (error) {
-        alert(error.message);
-    } finally {
-        elements.bulkSubmit.disabled = false;
-    }
-}
-
 async function loadChangelog() {
     elements.changelogList.innerHTML = `<div class="state">Загрузка…</div>`;
     try {
@@ -198,29 +175,14 @@ function closeChangelog() {
     elements.backdrop.hidden = true;
 }
 
-elements.body.addEventListener("change", (event) => {
-    if (!event.target.matches(".row-checkbox")) return;
-    const id = Number(event.target.dataset.id);
-    event.target.checked ? state.selected.add(id) : state.selected.delete(id);
-    render();
-});
-
 elements.body.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-field]");
     if (button) openEditDialog(Number(button.dataset.id), button.dataset.field);
 });
 
-elements.selectAll.addEventListener("change", () => {
-    state.services.forEach((item) => {
-        elements.selectAll.checked ? state.selected.add(item.id) : state.selected.delete(item.id);
-    });
-    render();
-});
-
 elements.search.addEventListener("input", () => loadServices());
 elements.statusFilter.addEventListener("change", loadServices);
 document.querySelector("#refresh").addEventListener("click", loadServices);
-elements.bulkSubmit.addEventListener("click", bulkUpdate);
 elements.editForm.addEventListener("submit", saveCell);
 document.querySelector("#close-dialog").addEventListener("click", () => elements.dialog.close());
 document.querySelector("#cancel-dialog").addEventListener("click", () => elements.dialog.close());

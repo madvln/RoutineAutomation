@@ -34,39 +34,14 @@
             <button id="refresh" class="button button-secondary" type="button">Обновить</button>
         </section>
 
-        <section class="bulk-bar" aria-label="Массовое редактирование">
-            <strong id="selection-count">Выбрано: 0</strong>
-            <label class="field compact">
-                <span>Статус</span>
-                <select id="bulk-status">
-                    <option value="">Не менять</option>
-                    <option>Запланировано</option>
-                    <option>В работе</option>
-                    <option>На проверке</option>
-                    <option>Завершено</option>
-                </select>
-            </label>
-            <label class="field compact">
-                <span>Дата</span>
-                <input id="bulk-date" type="date">
-            </label>
-            <button id="bulk-submit" class="button button-primary" type="button">Применить</button>
-        </section>
-
         <div id="loading" class="state" hidden>Загрузка данных…</div>
         <div id="error" class="state state-error" hidden></div>
 
         <section class="table-shell">
-            <table>
+            <table class="matrix-table">
                 <thead>
-                    <tr>
-                        <th class="check-column"><input id="select-all" type="checkbox" aria-label="Выбрать все"></th>
-                        <th>Производство</th>
-                        <th>Бизнес-сервис</th>
-                        <th>Статус</th>
-                        <th>Целевая дата</th>
-                        <th>Владелец</th>
-                        <th>Обновлено</th>
+                    <tr id="matrix-header">
+                        <th class="service-column">Бизнес-сервис</th>
                     </tr>
                 </thead>
                 <tbody id="services-body"></tbody>

@@ -13,6 +13,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
     margin: 0;
@@ -55,26 +56,18 @@ main {
     margin: 28px auto 50px;
 }
 
-.toolbar, .bulk-bar {
+.toolbar {
     display: flex;
     align-items: end;
     gap: 14px;
     padding: 16px;
     background: var(--surface);
     border: 1px solid var(--line);
+    border-radius: 8px 8px 0 0;
 }
-
-.toolbar { border-radius: 8px 8px 0 0; }
-.bulk-bar {
-    margin-top: 12px;
-    align-items: center;
-    border-radius: 8px;
-}
-.bulk-bar strong { margin-right: auto; }
 
 .field { display: grid; gap: 6px; min-width: 210px; }
 .field span { color: var(--muted); font-size: 12px; font-weight: 600; }
-.field.compact { min-width: 180px; }
 
 input, select {
     min-height: 40px;
@@ -113,7 +106,25 @@ th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--li
 th { color: var(--muted); background: #eef2f1; font-size: 12px; text-transform: uppercase; }
 tbody tr:hover { background: #f7faf9; }
 td { font-size: 14px; }
-.check-column { width: 46px; text-align: center; }
+
+.matrix-table { table-layout: fixed; }
+.matrix-table th, .matrix-table td { border-right: 1px solid var(--line); }
+.matrix-table th:last-child, .matrix-table td:last-child { border-right: 0; }
+.service-column { width: 210px; }
+.service-row { position: sticky; left: 0; z-index: 1; min-width: 210px; color: var(--ink); background: #eef2f1; text-transform: none; }
+.matrix-cell { min-width: 190px; vertical-align: top; }
+.matrix-empty { color: #9aa4a7; text-align: center; }
+.matrix-status, .matrix-date {
+    display: block;
+    max-width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+}
+.matrix-status { margin-bottom: 8px; }
+.matrix-date { padding: 4px 8px; color: var(--accent-dark); font-weight: 600; }
+.matrix-date:hover { background: #e8f3f1; border-radius: 4px; }
+.matrix-owner { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
 
 .editable {
     display: inline-block;
@@ -178,7 +189,6 @@ dialog::backdrop { background: rgba(29, 37, 40, 0.55); }
 @media (max-width: 760px) {
     .app-header { align-items: start; flex-direction: column; }
     main { width: min(100% - 24px, 1500px); }
-    .toolbar, .bulk-bar { align-items: stretch; flex-direction: column; }
-    .field, .field.compact { width: 100%; min-width: 0; }
-    .bulk-bar strong { margin: 0; }
+    .toolbar { align-items: stretch; flex-direction: column; }
+    .field { width: 100%; min-width: 0; }
 }
