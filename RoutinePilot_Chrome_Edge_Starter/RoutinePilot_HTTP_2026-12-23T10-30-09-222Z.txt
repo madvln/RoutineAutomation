@@ -1,0 +1,61 @@
+{
+  "exportVersion": 2,
+  "capture": {
+    "urlFilter": "kaspersky-labs",
+    "urlFilterInvert": true,
+    "methodFilter": [
+      "PATCH",
+      "POST"
+    ]
+  },
+  "requests": [
+    {
+      "method": "PATCH",
+      "url": "http://localhost:8000/api/services/3",
+      "headers": {
+        "Content-Type": "application/json",
+        "Referer": "http://localhost:8000/",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+        "X-KL-kis-Ajax-Request": "Ajax_Request",
+        "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Google Chrome\";v=\"152\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Windows\""
+      },
+      "postData": {
+        "status": "В работе"
+      }
+    },
+    {
+      "method": "PATCH",
+      "url": "http://localhost:8000/api/services/18",
+      "headers": {
+        "Content-Type": "application/json",
+        "Referer": "http://localhost:8000/",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+        "X-KL-kis-Ajax-Request": "Ajax_Request",
+        "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Google Chrome\";v=\"152\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Windows\""
+      },
+      "postData": {
+        "status": "В работе"
+      }
+    },
+    {
+      "method": "PATCH",
+      "url": "http://localhost:8000/api/services/7",
+      "headers": {
+        "Content-Type": "application/json",
+        "Referer": "http://localhost:8000/",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+        "X-KL-kis-Ajax-Request": "Ajax_Request",
+        "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Google Chrome\";v=\"152\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Windows\""
+      },
+      "postData": {
+        "status": "В работе"
+      }
+    }
+  ]
+}

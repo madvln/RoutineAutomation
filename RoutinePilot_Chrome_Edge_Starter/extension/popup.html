@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      box-sizing: border-box;
+      width: 360px;
+      margin: 0;
+      padding: 14px;
+      font: 14px system-ui, sans-serif;
+      color: #26312d;
+    }
+    h3 { margin: 0 0 10px; }
+    p { line-height: 1.35; }
+    label { display: block; margin: 12px 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+    button { padding: 7px 10px; }
+    #status {
+      min-height: 54px;
+      margin: 12px 0 0;
+      padding: 9px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #f3f6f5;
+      border-radius: 5px;
+    }
+    .warning { color: #7a3c00; }
+    input[type="text"] {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 7px;
+      margin-top: 5px;
+    }
+    .method-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 7px;
+    }
+    .method-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <h3>RoutinePilot HTTP Capture</h3>
+  <p>Отправляет очищенные HTTP-запросы отдельной локальной службе для поиска рутинных действий.</p>
+  <p class="warning">Chrome/Edge покажет системное предупреждение о подключённом отладчике. Запись может содержать cookies, токены и личные данные.</p>
+  <label><input type="checkbox" id="consent"> Разрешаю запись HTTP-трафика этой вкладки</label>
+  <label>
+    Фильтр URL (подстрока, без учёта регистра):
+    <input type="text" id="urlFilter" value="" placeholder="Пусто — все URL">
+  </label>
+  <label>
+    <input type="checkbox" id="urlFilterInvert">
+    Инвертировать фильтр URL (исключить совпадения)
+  </label>
+  <label>
+    Фильтр метода:
+    <span class="method-options">
+      <label><input type="checkbox" name="methodFilter" value="PATCH" checked> PATCH</label>
+      <label><input type="checkbox" name="methodFilter" value="POST" checked> POST</label>
+      <label><input type="checkbox" name="methodFilter" value="GET"> GET</label>
+      <label><input type="checkbox" name="methodFilter" value="PUT"> PUT</label>
+      <label><input type="checkbox" name="methodFilter" value="DELETE"> DELETE</label>
+      <label><input type="checkbox" name="methodFilter" value="ALL"> Все методы</label>
+    </span>
+  </label>
+  <div class="buttons">
+    <button id="start">Начать</button>
+    <button id="stop">Стоп</button>
+    <button id="clear">Очистить</button>
+  </div>
+  <pre id="status">Проверка состояния...</pre>
+  <script src="popup.js"></script>
+</body>
+</html>
